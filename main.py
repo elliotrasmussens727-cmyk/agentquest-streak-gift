@@ -23,6 +23,8 @@ SENTENCE = (
 
 
 def main() -> None:
+    if not SENTENCE.strip() or len(SENTENCE) > 240 or SENTENCE.count(".") != 1:
+        raise SystemExit("entry must be one sentence of 1-240 characters")
     output_path = Path("/output/entry.txt")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(SENTENCE, encoding="utf-8")
